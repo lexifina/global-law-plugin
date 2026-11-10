@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/00f76557-8b46-4765-9f30-c782ea297d1b
 
 ## Install
 
-**Claude Code** (plugin: the server and the skills)
+The code that builds this repository was written with AI tools. No model output is used as legal text.
 
 ```
 /plugin marketplace add lexifina/global-law-plugin
@@ -36,8 +36,6 @@ https://github.com/user-attachments/assets/00f76557-8b46-4765-9f30-c782ea297d1b
 Server only: `claude mcp add --transport http global-law https://global-law.lexifina.com/mcp`
 
 Commands: `/global-law:law-on-date`, `/global-law:law-changes`, `/global-law:check-citations`, `/global-law:law-for-case`.
-
-**Codex** (plugin: the server and the skills)
 
 ```
 codex plugin marketplace add lexifina/global-law-plugin
@@ -79,6 +77,19 @@ packaging a call came from, for usage counts; the server is the same with or wit
 
 `python tests/run_cases.py` asks each question in [tests/cases.json](tests/cases.json) through Claude Code with only
 this plugin, and fails if the expected skill or MCP tools were not used. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What it sends and what is kept
+
+The plugin is text: skills, commands and the server's address. It runs nothing on your computer and reads none of
+your files. When your AI app calls a tool, the request goes to `global-law.lexifina.com` with that tool's inputs (a
+citation, a date, search words, or a passage whose citations you asked to have checked). The server answers and does
+not store the inputs or the answer.
+
+The address itself is not kept. Rows are deleted after 400 days. The full text is in the [privacy
+policy](https://lexifina.com/privacy-policy#global-law).
+
+Support: [global-law@lexifina.com](mailto:global-law@lexifina.com), or
+[open an issue](https://github.com/lexifina/global-law-plugin/issues).
 
 ## The record
 
